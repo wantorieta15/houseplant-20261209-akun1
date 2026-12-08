@@ -35,7 +35,7 @@ class PlantReview:
     STARS = 3
     WATERINGS = 3
     DAYS = 41
-    CONDITION = "damp, confused, and somehow still alive"
+    CONDITION = "Damp, confused, and somehow still alive"
 
     def __init__(self):
         self.log = WateringLog(self.WATERINGS, self.DAYS)
@@ -44,10 +44,10 @@ class PlantReview:
         """Compose the single-line review from its parts."""
         opening = "Three stars."
         record = (
-            "Watered me %d times in %d days, then %s."
+            "%d waterings in %d days, then %s."
             % (self.log.waterings, self.log.days, self.log.verdict())
         )
-        closing = "I am %s." % self.CONDITION
+        closing = "%s." % self.CONDITION
         return " ".join([opening, record, closing])
 
 
